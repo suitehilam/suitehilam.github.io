@@ -76,6 +76,8 @@ pwa/                         la app web (se publica tal cual)
   sw.js                      sin conexión + recibe los archivos compartidos (Web Share Target)
   manifest.webmanifest       nombre, íconos, share_target (.html), file_handlers
   privacidad.html            política de privacidad (Play la pide)
+  guia.html                  guía animada: instalar, abrir y enviar visores (Android y iPhone)
+  Instructivo_Visor_HILAM.pdf  los mismos pasos en 3 hojas carta; se rehace con python tools/armar_instructivo.py
   icons/                     192, 512 y «maskable» 512 (python tools/make_icon.py)
   .well-known/assetlinks.json  vínculo dominio ↔ app de Play (hay que poner la huella SHA-256)
 android/twa-manifest.json    configuración de la app Android (Trusted Web Activity, con Bubblewrap)

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FB6E00">
+<meta name="author" content="Desarrollado por Gerth Wandersleben, como iniciativa de la Subgerencia de Construcción en Madera de Arauco">
+<title>Guía · Visor HILAM</title>
+<link rel="icon" href="icons/icon-192.png">
+<!-- Guía de instalación y uso, con los pasos dibujados. La misma página tiene dos formas:
+     guia.html       paso a paso animado, para el teléfono
+     guia.html?pdf   hojas tamaño carta; tools/armar_instructivo.py las imprime en Instructivo_Visor_HILAM.pdf -->
+<style>
+  :root { --ink:#17212b; --muted:#566270; --line:#d9dee4; --accent:#FB6E00; --deep:#b4500f; --bg:#eef0f3;
+    --sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 var(--sans); }
+  button, a { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+  svg text { font-family: var(--sans); }
+  [hidden] { display: none !important; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 34px; height: 34px; border-radius: 8px; display: block; }
+  .brand b { font-size: 17px; line-height: 1.2; }
+
+  /* ---- web ---- */
+  #web { max-width: 460px; margin: 0 auto; padding: 14px 16px calc(28px + env(safe-area-inset-bottom)); }
+  .seg { display: flex; gap: 4px; background: #dde2e8; border-radius: 10px; padding: 4px; margin: 14px 0 0; }
+  .seg button { flex: 1; border: 0; background: none; border-radius: 7px; padding: 10px 6px; cursor: pointer; font-weight: 600; font-size: 15px; }
+  .seg button[aria-pressed=true] { background: #fff; box-shadow: 0 1px 3px rgba(16,24,40,.18); }
+  .seg.sub { background: none; padding: 0; gap: 8px; margin-top: 10px; }
+  .seg.sub button { border: 1px solid #c3cad2; border-radius: 9px; background: #fff; }
+  .seg.sub button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: none; }
+  #stage { display: flex; justify-content: center; margin: 16px 0 10px; }
+  #stage svg { height: min(50vh, 400px); width: auto; display: block; }
+  .cap { min-height: 126px; text-align: center; }
+  .cap .n { color: var(--deep); font-weight: 700; font-size: 14px; }
+  .cap h1 { font-size: 21px; line-height: 1.25; margin: 2px 0 4px; text-wrap: balance; }
+  .cap p { margin: 0; color: var(--muted); text-wrap: pretty; }
+  .dots { display: flex; gap: 6px; margin: 12px 0; }
+  .dots button { flex: 1; height: 24px; padding: 9px 0; border: 0; background: none; cursor: pointer; }
+  .dots i { display: block; height: 6px; border-radius: 3px; background: #c9d0d8; }
+  .dots .on i { background: var(--accent); }
+  .nav { display: flex; gap: 8px; }
+  .nav button, .go { flex: 1; border: 1px solid #c3cad2; background: #fff; border-radius: 10px; padding: 13px 8px; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; display: block; }
+  .nav .next { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .go { margin-top: 10px; } .go.app { background: #fff3ea; border-color: var(--accent); color: #8f3e08; }
+  .credit { font-size: 12px; color: var(--muted); text-align: center; margin: 22px 0 0; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #stage .in { opacity: 0; animation: in .45s ease-out .7s forwards; }
+    #stage .up { transform: translateY(150px); opacity: 0; animation: up .5s cubic-bezier(.2,.8,.2,1) .7s forwards; }
+    #stage .tap { opacity: 0; animation: show .3s ease-out 1.5s forwards; }
+    #stage .tap .ring { transform-box: fill-box; transform-origin: center; animation: ring 1.4s ease-out 1.7s infinite; }
+    #stage .tap .hand { animation: press 1.4s ease-in-out 1.7s infinite; }
+    #stage .tap.hold .ring { animation-duration: 2.4s; } #stage .tap.hold .hand { animation: none; }
+  }
+  @keyframes in { to { opacity: 1; } }
+  @keyframes up { to { transform: none; opacity: 1; } }
+  @keyframes show { to { opacity: 1; } }
+  @keyframes ring { 0% { transform: scale(.5); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+  @keyframes press { 0%, 100% { transform: translateY(5px); } 20% { transform: none; } }
+
+  /* ---- hojas (carta) ---- */
+  @page { size: 8.5in 11in; margin: 0; }
+  .sheet { width: 8.5in; height: 11in; padding: .35in .5in .3in; background: #fff; display: flex; flex-direction: column; break-after: page; overflow: hidden;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet:last-child { break-after: auto; }
+  .sheet header { display: flex; justify-content: space-between; align-items: center; gap: 24px; border-bottom: 3px solid var(--accent); padding-bottom: 12px; }
+  .sheet header h1 { font-size: 29px; line-height: 1.15; margin: 8px 0 4px; }
+  .sheet header p { margin: 0; font-size: 14px; color: var(--muted); max-width: 4.6in; }
+  .qr { text-align: center; font-size: 12px; line-height: 1.3; flex: none; }
+  .qr svg { display: block; width: 1.3in; height: 1.3in; margin: 0 auto 1px; }
+  .qr b { display: block; font-size: 13px; }
+  .sheet h2 { font-size: 19px; margin: 15px 0 9px; display: flex; align-items: baseline; gap: 10px; }
+  .sheet h2 small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .row { display: grid; gap: 14px; }
+  .row.c5 { grid-template-columns: repeat(5, 1fr); } .row.c4 { grid-template-columns: repeat(4, 1fr); } .row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .step svg { display: block; width: 100%; height: 2.14in; }
+  .c3 .step svg { height: 1.8in; }
+  .step .t { display: flex; gap: 7px; margin-top: 7px; align-items: flex-start; }
+  .step .t > i { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 13px/22px var(--sans); text-align: center; }
+  .step b { display: block; font-size: 13.5px; line-height: 1.25; }
+  .step span { display: block; font-size: 11.5px; line-height: 1.35; color: var(--muted); margin-top: 2px; }
+  .note { background: #fff3ea; border-radius: 8px; padding: 9px 13px; font-size: 12.5px; line-height: 1.4; margin-top: 12px; }
+  .sheet table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.4; }
+  .sheet td { border-top: 1px solid var(--line); padding: 8px 12px 8px 0; vertical-align: top; } .sheet td:first-child { width: 36%; font-weight: 600; }
+  .sheet footer { margin-top: auto; border-top: 1px solid var(--line); padding-top: 7px; font-size: 9px; white-space: nowrap; color: var(--muted); display: flex; justify-content: space-between; gap: 20px; }
+</style>
+</head>
+<body>
+<main id="web" hidden>
+  <div class="brand"><img src="icons/icon-192.png" alt=""><b>Guía de Visor HILAM</b></div>
+  <div class="seg" id="segPhone" role="group" aria-label="Tu teléfono"></div>
+  <div class="seg sub" id="segPart" role="group" aria-label="Qué quieres hacer"></div>
+  <div id="stage"></div>
+  <div class="cap" id="cap" aria-live="polite"></div>
+  <div class="dots" id="dots"></div>
+  <div class="nav"><button id="prev">Anterior</button><button id="play">Pausar</button><button class="next" id="next">Siguiente</button></div>
+  <a class="go app" href="./">Abrir Visor HILAM para instalarlo</a>
+  <a class="go" href="Instructivo_Visor_HILAM.pdf">Ver el instructivo en PDF</a>
+  <p class="credit" id="credit"></p>
+</main>
+<div id="pdf" hidden></div>
+<script>
+"use strict";
+const CREDIT = "Desarrollado por Gerth Wandersleben, como iniciativa de la Subgerencia de Construcción en Madera de Arauco";
+const QR_APP = "M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM17 1h1v1h-1zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM9 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM1 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM20 11h1v1h-1zM27 11h1v1h-1zM0 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM10 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM28 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM1 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM1 19h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM8 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1z", QR_GUIA = "M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM9 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM11 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM20 11h1v1h-1zM27 11h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM10 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM18 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM1 19h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM9 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1z";          // trazos de los QR: los escribe tools/armar_instructivo.py
+const O = "#FB6E00", K = "#17212b", G = "#6b7682", FILE = "Proyecto_LF_01.html";
+
+// ---------------------------------------------------------------- piezas de dibujo (teléfono de 200 × 350)
+let uid = 0;
+const R = (x, y, w, h, f, r = 0, x2 = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${x2}/>`;
+const T = (x, y, s, t, o = {}) => `<text x="${x}" y="${y}" font-size="${s}" fill="${o.f || K}" font-weight="${o.b ? 700 : 400}" text-anchor="${o.m ? "middle" : "start"}">${t}</text>`;
+const lines = (x, y, ws, f = "#dfe3e8", h = 6, g = 13) => ws.map((w, i) => R(x, y + i * g, w, h, f, 3)).join("");
+const dots3 = (x, y, f = K, hor) => [-5, 0, 5].map((d) => `<circle cx="${hor ? x + d : x}" cy="${hor ? y : y + d}" r="1.9" fill="${f}"/>`).join("");
+const box = (x, y, w, h, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="${O}" stroke-width="2.6"/>`;
+const icon = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s / 192})"><rect width="192" height="192" rx="40" fill="${O}"/><path d="M42 24h66v39H57v42h78V66h15v102H42zM120 30l24 24h-24z" fill="#fff"/><path d="M69 75h54v18H69zM57 123h12v10h54v-10h12v30h-12v-10H69v10H57z" fill="${O}"/><path d="M69 75h54v18H69z" fill="#fff"/></g>`;
+const tap = (x, y, hold) => `<g class="tap${hold ? " hold" : ""}" transform="translate(${x} ${y})"><circle r="13" fill="${O}" opacity=".22"/><circle class="ring" r="13" fill="none" stroke="${O}" stroke-width="3"/><g class="hand"><path transform="scale(.85)" d="M-4 3a4 4 0 0 1 8 0v12l10 3c4 1 5 3 4 7l-2 9c-1 3-3 4-6 4H0c-3 0-5-1-7-4l-7-9c-2-3 1-6 4-4l6 4z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/></g></g>`;
+const shareA = (x, y, f = K) => `<g stroke="${f}" stroke-width="1.8" fill="${f}"><path d="M${x + 5} ${y - 6}L${x - 5} ${y}l10 6" fill="none"/><circle cx="${x + 5}" cy="${y - 6}" r="2.4"/><circle cx="${x - 5}" cy="${y}" r="2.4"/><circle cx="${x + 5}" cy="${y + 6}" r="2.4"/></g>`;
+const shareI = (x, y, f = "#0a7aff") => `<path d="M${x - 3} ${y - 2}h-4v11h14V${y - 2}h-4M${x} ${y + 4}v-14m-4 4l4-4 4 4" fill="none" stroke="${f}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`;
+const plus = (x, y, f = K) => `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" rx="3.5" fill="none" stroke="${f}" stroke-width="1.7"/><path d="M${x - 3.5} ${y}h7M${x} ${y - 3.5}v7" stroke="${f}" stroke-width="1.7"/>`;
+const doc = (x, y, f = O) => `<path d="M${x} ${y}h13l7 7v19h-20z" fill="${f}"/><path d="M${x + 13} ${y}v7h7z" fill="#fff" opacity=".6"/>`;
+const folder = (x, y) => `<path d="M${x} ${y + 3}q0-3 3-3h7l3 3h10q3 0 3 3v12q0 3-3 3h-20q-3 0-3-3z" fill="#4aa3f0"/>`;
+function phone(body, o = {}) {
+  const id = "s" + (++uid), c = o.dark ? "#fff" : K;
+  const island = o.ios ? R(78, 12, 44, 11, "#000", 6) : `<circle cx="100" cy="16" r="4" fill="#000"/>`;
+  return `<svg viewBox="0 0 200 350" role="img" aria-label="${o.alt || ""}"><defs><clipPath id="${id}"><rect x="7" y="7" width="186" height="336" rx="${o.ios ? 24 : 17}"/></clipPath></defs>` +
+    R(1, 1, 198, 348, "#2b3642", o.ios ? 30 : 23) + `<g clip-path="url(#${id})">${R(7, 7, 186, 336, o.bg || "#fff")}${body}${T(20, 21, 9, "9:41", { f: c, b: 1 })}${R(163, 13, 17, 8, c, 2.5)}${island}</g>${o.over || ""}</svg>`;
+}
+const appHead = R(7, 7, 186, 54, "#fff") + icon(16, 30, 24) + T(46, 41, 11, "Visor HILAM", { b: 1 }) + T(46, 52, 7.5, "Visores de la suite HILAM", { f: G }) + R(7, 61, 186, 1, "#d9dee4");
+const appBody = (y = 72) => R(16, y, 168, 28, O, 7) + T(100, y + 18, 11, "Abrir visor (.html)", { f: "#fff", b: 1, m: 1 }) +
+  R(16, y + 35, 168, 24, "#fff", 7, `stroke="#c3cad2"`) + T(100, y + 51, 9.5, "Escanear QR de una pieza", { m: 1 }) + T(16, y + 80, 8, "PROYECTOS", { f: G, b: 1 });
+const chat = (o = {}) => R(7, 7, 186, 336, "#efe9e1") + R(7, 7, 186, 50, o.sel ? "#0b5c50" : "#0f7a6b") +
+  (o.sel ? T(18, 46, 13, "✕", { f: "#fff" }) + T(36, 46, 11, "1", { f: "#fff", b: 1 }) : `<circle cx="27" cy="42" r="9" fill="#fff" opacity=".85"/>` + T(42, 46, 11, "Equipo de obra", { f: "#fff", b: 1 })) +
+  R(16, 70, 92, 30, "#fff", 8) + lines(24, 78, [70, 48], "#dfe3e8", 5, 10) +
+  (o.sel ? R(7, 106, 186, 64, "#0f7a6b", 0, `opacity=".22"`) : "") +
+  R(16, 112, 146, 52, "#fff", 8) + R(21, 117, 136, 32, "#f3f5f7", 5) + doc(28, 120) + T(54, 133, 8.6, FILE, { b: 1 }) + T(54, 143, 7.5, "HTML · 4 MB", { f: G }) + T(132, 160, 7, "9:40", { f: G }) +
+  R(14, 312, 146, 22, "#fff", 11) + T(26, 327, 8.5, "Mensaje", { f: G }) + `<circle cx="176" cy="323" r="11" fill="#0f7a6b"/>`;
+const web = (o = {}) => o.ios
+  ? icon(84, 70, 32) + T(100, 120, 13, "Visor HILAM", { b: 1, m: 1 }) + R(24, 134, 152, 26, O, 7) + T(100, 151, 10, "Abrir visor (.html)", { f: "#fff", b: 1, m: 1 }) + lines(24, 176, [150, 130, 142, 90]) +
+    R(7, 264, 186, 79, "#f4f5f7") + R(7, 264, 186, 1, "#d9dee4") + R(48, 274, 104, 22, "#fff", 11, `stroke="#d9dee4"`) + T(100, 288, 8, "suitehilam.github.io", { m: 1 }) + T(24, 290, 16, "‹", { f: "#0a7aff" }) + shareI(172, 286)
+  : R(7, 7, 186, 52, "#f4f5f7") + R(16, 32, 140, 20, "#e3e7ec", 10) + T(26, 45, 8.5, "suitehilam.github.io") + dots3(176, 42) +
+    icon(84, 74, 32) + T(100, 124, 13, "Visor HILAM", { b: 1, m: 1 }) + R(24, 138, 152, 26, O, 7) + T(100, 155, 10, "Abrir visor (.html)", { f: "#fff", b: 1, m: 1 }) + lines(24, 180, [150, 130, 142, 90, 148, 120]);
+const dim = R(7, 7, 186, 336, "#000", 0, `fill-opacity=".42" class="in"`);
+const home = (ios, app) => {
+  const c = ["#8fa8bd", "#a3b8a6", "#c2ab96", "#9d9fc4", "#b79aa8", "#93b3b5", "#b5b08f"];
+  let s = ""; for (let i = 0; i < 7; i++) s += R(24 + (i % 4) * 41, 60 + Math.floor(i / 4) * 54, 30, 30, c[i], 8);
+  return s + `<g class="in">${icon(147, 114, 30)}${T(162, 154, 7.6, "Visor HILAM", { m: 1, f: "#fff", b: 1 })}</g>` + R(16, 292, 168, 42, "#fff", 14, `opacity=".25"`) + [0, 1, 2, 3].map((i) => R(26 + i * 40, 298, 30, 30, c[i + 2], 8)).join("");
+};
+const camara = (ios) => R(7, 7, 186, 336, "#39444f") + R(44, 84, 112, 112, "#fff", 6) + `<g transform="translate(50 90) scale(${100 / qrN(QR_APP)})"><path d="${QR_APP}" fill="#000"/></g>` +
+  `<path d="M36 96V76h20M144 76h20v20M164 184v20h-20M56 204H36v-20" fill="none" stroke="#ffd43b" stroke-width="3.5"/>` +
+  `<g class="in">${R(28, 220, 144, 28, "#fff", 14)}${T(100, 238, 9.6, "suitehilam.github.io", { m: 1, b: 1 })}</g><circle cx="100" cy="306" r="19" fill="none" stroke="#fff" stroke-width="3"/><circle cx="100" cy="306" r="14" fill="#fff"/>`;
+function qrN(d) { const m = [...d.matchAll(/M(\d+) /g)].map((x) => +x[1]); return m.length ? Math.max(...m) + 1 : 25; }
+const qrSvg = (d) => `<svg viewBox="-3 -3 ${qrN(d) + 6} ${qrN(d) + 6}" shape-rendering="crispEdges"><path d="${d}" fill="#000"/></svg>`;
+// vista de una pieza dentro del visor: planta y 3D de una viga con perforaciones
+const visor = R(7, 7, 186, 46, "#fff") + T(16, 44, 11, "Pieza 128", { b: 1 }) + R(138, 33, 46, 15, "#fff3ea", 4) + T(161, 43.5, 8, "Láminas", { m: 1, f: "#8f3e08", b: 1 }) + R(7, 53, 186, 1, "#d9dee4") +
+  T(16, 70, 8, "Planta", { f: G }) + `<g stroke="${K}" fill="#fbf3e9" stroke-width="1.4"><rect x="20" y="88" width="160" height="26"/><circle cx="42" cy="101" r="4" fill="#fff"/><circle cx="158" cy="101" r="4" fill="#fff"/></g><g stroke="${O}" stroke-width="1"><path d="M20 80h160M20 76v8M180 76v8"/></g>` + R(87, 74, 26, 11, "#fff") + T(100, 83, 8, "1.151", { m: 1, f: "#8f3e08" }) +
+  T(16, 138, 8, "3D", { f: G }) + `<g stroke="${K}" stroke-width="1.3" stroke-linejoin="round"><path d="M22 216l120-56 34 14-120 58z" fill="#f2d9b8"/><path d="M22 216v22l34 17v-23z" fill="#d9b48a"/><path d="M56 232l120-58v22L56 255z" fill="#e6c69e"/></g>` +
+  R(16, 276, 168, 1, "#d9dee4") + lines(16, 288, [90, 140, 116]);
+
+// ---------------------------------------------------------------- pasos: [título, detalle, dibujo]
+const S = {
+  android: {
+    name: "Android",
+    instalar: [
+      ["Escanea el QR con la cámara", "Toca el enlace que aparece. Ábrelo con Chrome.", () => phone(camara() + tap(160, 243), { dark: 1 })],
+      ["Toca los tres puntos", "Están arriba a la derecha, en Chrome.", () => phone(web() + box(165, 30, 22, 24) + tap(176, 60))],
+      ["Elige «Agregar a la pantalla principal»", "En algunos teléfonos dice «Instalar app».", () => phone(web() + `<g class="in">${R(48, 40, 138, 178, "#fff", 8, `stroke="#c9d0d8"`)}${lines(60, 56, [80, 96, 70], "#dfe3e8", 6, 20)}${R(52, 112, 130, 34, "#fff3ea", 5)}${plus(66, 129)}${T(80, 126, 8.6, "Agregar a la", { b: 1 })}${T(80, 137, 8.6, "pantalla principal", { b: 1 })}${lines(60, 160, [90, 64, 84], "#dfe3e8", 6, 20)}${box(52, 112, 130, 34)}</g>` + tap(172, 143))],
+      ["Toca «Instalar»", "Confirma si Chrome te lo pregunta de nuevo.", () => phone(web() + dim + `<g class="up"><g transform="translate(0 -26)">${R(18, 214, 164, 104, "#fff", 14)}${T(32, 236, 11, "Instalar app", { b: 1 })}${icon(32, 246, 28)}${T(68, 258, 10, "Visor HILAM", { b: 1 })}${T(68, 270, 8, "suitehilam.github.io", { f: G })}${T(96, 304, 9.5, "Cancelar", { f: G, m: 1 })}${R(124, 290, 50, 22, O, 11)}${T(149, 304.5, 9.5, "Instalar", { f: "#fff", b: 1, m: 1 })}</g></g>` + tap(149, 296))],
+      ["Listo: busca el ícono naranja", "Ábrela una vez antes de recibir archivos.", () => phone(home(0) + tap(163, 168), { bg: "#50708a", dark: 1 })],
+    ],
+    abrir: [
+      ["Mantén presionado el archivo", "Déjalo apretado. No lo abras con un toque corto.", () => phone(chat() + box(16, 112, 146, 52, 8) + tap(112, 152, 1))],
+      ["Toca «Compartir»", "Es este ícono, o está en los tres puntos ⋮.", () => phone(chat({ sel: 1 }) + shareA(150, 42, "#fff") + dots3(178, 42, "#fff") + box(138, 30, 25, 24) + tap(150, 61))],
+      ["Elige «Visor HILAM»", "Si no lo ves, desliza o toca «Más».", () => phone(chat() + dim + `<g class="up">${R(7, 196, 186, 147, "#fff", 16)}${R(86, 203, 28, 3, "#c9d0d8", 2)}${T(20, 222, 10, "Compartir", { b: 1 })}${T(20, 234, 8, FILE, { f: G })}${[["#8fa8bd", 20], ["#a3b8a6", 108], ["#9d9fc4", 152]].map(([c, x]) => R(x, 248, 30, 30, c, 9) + R(x + 3, 284, 24, 5, "#dfe3e8", 2)).join("")}${icon(64, 248, 30)}${T(79, 290, 7.2, "Visor HILAM", { m: 1, b: 1 })}${box(56, 243, 46, 52, 8)}</g>` + tap(79, 307))],
+      ["Se abre y queda guardado", "La próxima vez, entra directo desde la app, aun sin internet.", () => phone(visor)],
+    ],
+  },
+  iphone: {
+    name: "iPhone",
+    instalar: [
+      ["Escanea el QR con la cámara", "Toca el enlace que aparece. Ábrelo con Safari.", () => phone(camara(1) + tap(160, 243), { dark: 1, ios: 1 })],
+      ["Toca «Compartir»", "El cuadrado con la flecha. Si no lo ves, toca primero los tres puntos •••.", () => phone(web({ ios: 1 }) + box(160, 273, 24, 25) + tap(172, 304), { ios: 1 })],
+      ["Elige «Agregar a Inicio»", "Desliza la lista hacia abajo para encontrarlo.", () => phone(web({ ios: 1 }) + dim + `<g class="up">${R(7, 150, 186, 193, "#f2f3f5", 16)}${icon(18, 162, 22)}${T(46, 176, 9.5, "Visor HILAM", { b: 1 })}${R(16, 194, 168, 138, "#fff", 9)}${lines(28, 208, [84, 66], "#dfe3e8", 6, 24)}${R(18, 244, 164, 28, "#fff3ea", 5)}${T(28, 262, 10, "Agregar a Inicio", { b: 1 })}${plus(168, 258)}${lines(28, 288, [92, 58], "#dfe3e8", 6, 24)}${box(18, 244, 164, 28)}</g>` + tap(138, 263), { ios: 1 })],
+      ["Toca «Agregar»", "Está arriba a la derecha.", () => phone(R(7, 7, 186, 336, "#f2f3f5") + T(16, 46, 9.5, "Cancelar", { f: "#0a7aff" }) + T(163, 46, 10, "Agregar", { f: "#0a7aff", b: 1, m: 1 }) + `<g class="in">${R(16, 66, 168, 56, "#fff", 9)}${icon(26, 78, 32)}${T(68, 92, 10.5, "Visor HILAM", { b: 1 })}${T(68, 106, 8, "suitehilam.github.io", { f: G })}</g>` + box(139, 33, 48, 20) + tap(163, 60), { ios: 1 })],
+      ["Listo: busca el ícono naranja", "Ábrela siempre desde aquí, no desde Safari.", () => phone(home(1) + tap(163, 168), { bg: "#50708a", dark: 1, ios: 1 })],
+    ],
+    abrir: [
+      ["Toca el archivo y luego «Compartir»", "El mismo cuadrado con la flecha.", () => phone(R(7, 7, 186, 50, "#f4f5f7") + T(100, 46, 8.6, FILE, { m: 1, b: 1 }) + `<g transform="translate(52 84) scale(4.6)">${doc(0, 0, "#f6b17d")}</g>` + T(100, 226, 9, "Archivo recibido", { m: 1, f: G }) + R(7, 264, 186, 79, "#f4f5f7") + shareI(28, 286) + box(16, 273, 24, 25) + tap(28, 304), { ios: 1 })],
+      ["Elige «Guardar en Archivos»", "Escoge una carpeta que recuerdes y toca «Guardar».", () => phone(R(7, 7, 186, 50, "#f4f5f7") + T(100, 46, 8.6, FILE, { m: 1, b: 1 }) + dim + `<g class="up">${R(7, 150, 186, 193, "#f2f3f5", 16)}${doc(18, 160)}${T(46, 176, 9, FILE, { b: 1 })}${R(16, 198, 168, 134, "#fff", 9)}${lines(28, 212, [84], "#dfe3e8", 6)}${R(18, 228, 164, 30, "#fff3ea", 5)}${T(28, 247, 10, "Guardar en Archivos", { b: 1 })}${folder(154, 233)}${lines(28, 276, [92, 58], "#dfe3e8", 6, 24)}${box(18, 228, 164, 30)}</g>` + tap(140, 254), { ios: 1 })],
+      ["Abre Visor HILAM y toca «Abrir visor»", "Es el botón naranja. Luego elige «Seleccionar archivo».", () => phone(R(7, 7, 186, 336, "#eef0f3") + appHead + appBody() + R(16, 162, 168, 34, "#fff", 7, `stroke="#d9dee4"`) + lines(26, 172, [96, 60], "#dfe3e8", 5, 10) + box(16, 72, 168, 28, 7) + tap(167, 94), { ios: 1 })],
+      ["Elige el archivo guardado", "Queda guardado en la app: la próxima vez se abre desde «Proyectos».", () => phone(T(16, 46, 12, "Archivos", { b: 1 }) + R(16, 56, 168, 18, "#eef0f3", 8) + T(26, 68, 8, "Buscar", { f: G }) + `<g class="in">${R(14, 84, 172, 40, "#fff3ea", 7)}${doc(24, 91)}${T(52, 103, 9.4, FILE, { b: 1 })}${T(52, 115, 8, "Hoy · 4 MB", { f: G })}${box(14, 84, 172, 40, 7)}</g>` + [140, 184].map((y) => doc(24, y, "#c9d0d8") + lines(52, y + 6, [92, 50], "#dfe3e8", 5, 10)).join("") + tap(168, 114), { ios: 1 })],
+    ],
+  },
+};
+const pc = (body, alt) => `<svg viewBox="0 0 300 220" role="img" aria-label="${alt}">${R(22, 4, 256, 170, "#2b3642", 10)}${R(30, 12, 240, 154, "#fff", 4)}<path d="M4 178h292l-12 18q-2 4-8 4H24q-6 0-8-4z" fill="#b9c2cc"/>${body}</svg>`;
+const ENVIAR = [
+  ["Exporta el visor en el computador", "En Láminas, toca «Exportar visor» y elige para quién es: Taller, Calidad o Cliente.", () => pc(R(30, 12, 240, 20, "#f4f5f7", 4) + T(40, 26, 9.5, "Láminas de fabricación", { b: 1 }) + lines(40, 44, [54, 44, 50, 40, 52], "#e6e9ed", 7, 18) + R(108, 44, 152, 110, "#f6f7f9", 4) + R(92, 58, 166, 78, "#fff", 8, `stroke="#c9d0d8"`) + T(104, 78, 11, "Exportar visor", { b: 1 }) + T(104, 92, 8.5, "Elige para quién es", { f: G }) + R(104, 104, 44, 20, O, 5) + T(126, 117.5, 9, "Taller", { f: "#fff", b: 1, m: 1 }) + R(153, 104, 44, 20, "#fff", 5, `stroke="#c3cad2"`) + T(175, 117.5, 9, "Calidad", { m: 1 }) + R(202, 104, 44, 20, "#fff", 5, `stroke="#c3cad2"`) + T(224, 117.5, 9, "Cliente", { m: 1 }) + tap(126, 136), "Exportar visor")],
+  ["Busca el archivo .html", "Queda en la carpeta «informes» del modelo, dentro de HILAM.", () => pc(R(30, 12, 240, 20, "#f4f5f7", 4) + `<g transform="translate(40 14) scale(.75)">${folder(0, 0)}</g>` + T(70, 26, 9.5, "HILAM › modelo › informes", { b: 1 }) + R(38, 44, 224, 38, "#fff3ea", 6) + doc(48, 50) + T(78, 62, 10.5, FILE, { b: 1 }) + T(78, 74, 8.5, "Documento HTML", { f: G }) + box(38, 44, 224, 38) + [94, 130].map((y) => doc(48, y, "#c9d0d8") + lines(78, y + 6, [110, 60], "#e6e9ed", 6, 11)).join("") + tap(206, 74), "Carpeta informes")],
+  ["Envíalo como archivo adjunto", "Por Teams, correo o WhatsApp («Documento»). No mandes una captura ni un enlace.", () => pc(R(30, 12, 240, 20, "#f4f5f7", 4) + T(40, 26, 9.5, "Mensaje nuevo", { b: 1 }) + T(40, 48, 9, "Para: Equipo de obra", { f: G }) + R(40, 56, 220, 1, "#d9dee4") + lines(40, 68, [180, 150], "#e6e9ed", 6, 13) + R(40, 98, 162, 34, "#fff3ea", 6) + doc(48, 102) + T(76, 115, 9.5, FILE, { b: 1 }) + T(76, 126, 8, "Archivo adjunto", { f: G }) + box(40, 98, 162, 34) + R(206, 140, 54, 19, O, 5) + T(233, 153, 9.5, "Enviar", { f: "#fff", b: 1, m: 1 }) + tap(233, 171), "Enviar adjunto")],
+];
+S.enviar = { name: "Enviar", enviar: ENVIAR };
+
+// ---------------------------------------------------------------- hojas para el PDF
+function sheets() {
+  const step = (s, i) => `<div class="step">${s[2]()}<div class="t"><i>${i + 1}</i><div><b>${s[0]}</b><span>${s[1]}</span></div></div></div>`;
+  const row = (a, c) => `<div class="row c${c}">${a.map(step).join("")}</div>`;
+  const head = (h, p, qr, q1, q2) => `<header><div><div class="brand"><img src="icons/icon-192.png" alt=""><b>Visor HILAM</b></div><h1>${h}</h1><p>${p}</p></div><div class="qr">${qrSvg(qr)}<b>${q1}</b>${q2}</div></header>`;
+  const foot = (n) => `<footer><span>${CREDIT}</span><span>Animación: suitehilam.github.io/guia.html · Hoja ${n} de 3</span></footer>`;
+  const tel = (k, n, p, note) => `<section class="sheet">${head(`Visor HILAM en ${S[k].name}`, p, QR_APP, "Escanea para instalar", "suitehilam.github.io")}
+    <h2>Instalar la app <small>una sola vez, con internet</small></h2>${row(S[k].instalar, 5)}
+    <h2>Abrir un archivo que te enviaron <small>cada vez que llegue uno nuevo</small></h2>${row(S[k].abrir, 4)}
+    <div class="note">${note}</div>${foot(n)}</section>`;
+  return tel("android", 1, "Para ver en el teléfono las láminas y los demás visores de la suite HILAM. Si tienes iPhone, usa la hoja 2.",
+      "<b>¿Llegó por Teams o correo?</b> Es igual: busca «Compartir» en el archivo y elige Visor HILAM. Si no aparece, descárgalo, abre Visor HILAM y toca «Abrir visor (.html)».") +
+    tel("iphone", 2, "Para ver en el teléfono las láminas y los demás visores de la suite HILAM. Si tienes Android, usa la hoja 1.",
+      "<b>En iPhone el archivo se guarda primero.</b> Visor HILAM no aparece en la lista de «Compartir», por eso se abre desde el botón naranja de la app. Para buscar una pieza, escribe su n.º: el lector de QR de la app puede no estar disponible.") +
+    `<section class="sheet">${head("Enviar un visor a otras personas", "Para quien exporta desde el computador. Quien lo recibe sigue la hoja 1 (Android) o la hoja 2 (iPhone).", QR_GUIA, "Mira los pasos animados", "suitehilam.github.io/guia.html")}
+    <h2>Enviar el archivo</h2>${row(ENVIAR, 3)}
+    <div class="note"><b>Antes de enviar:</b> el visor lleva información del proyecto. Mándalo solo a quien corresponda, usa el perfil «Cliente» para personas externas y respeta las políticas de Seguridad Informática de Arauco. Quien ya tiene el archivo en su teléfono lo conserva.</div>
+    <h2>Si algo no resulta</h2><table>
+      <tr><td>Android: no aparece Visor HILAM al compartir</td><td>Revisa que esté instalada con Chrome y ábrela una vez. Si sigue igual, descarga el archivo y usa «Abrir visor (.html)» dentro de la app.</td></tr>
+      <tr><td>Se ve en blanco o solo texto</td><td>Se abrió con otro programa, como «Visualizador de HTML». Vuelve atrás y ábrelo con Visor HILAM.</td></tr>
+      <tr><td>La app dice «No llegó ningún archivo»</td><td>Te enviaron un enlace. Pide el archivo .html como adjunto.</td></tr>
+      <tr><td>La app dice «Esta instalación quedó obsoleta»</td><td>Es la versión de la dirección antigua. Sigue los tres pasos que muestra la app antes de desinstalarla, para no perder tus visores.</td></tr>
+      <tr><td>Vas a cambiar de teléfono o a borrar la app</td><td>Toca «Respaldar mis visores» y guarda el archivo. En el otro teléfono, usa «Importar respaldo».</td></tr>
+    </table>${foot(3)}</section>`;
+}
+
+// ---------------------------------------------------------------- guía animada
+const $ = (s) => document.querySelector(s);
+if (/[?&]pdf\b/.test(location.search)) { $("#pdf").innerHTML = sheets(); $("#pdf").hidden = false; document.title = "Instructivo Visor HILAM"; }
+else {
+  const PARTS = { instalar: "Instalar la app", abrir: "Abrir un archivo" };
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let who = /iPhone|iPad|iPod/.test(navigator.userAgent) ? "iphone" : "android", part = "instalar", i = 0, playing = !still, timer = 0;
+  const list = () => who === "enviar" ? ENVIAR : S[who][part];
+  const seg = (el, items, cur, fn) => { el.innerHTML = items.map(([k, t]) => `<button data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join(""); el.querySelectorAll("button").forEach((b) => { b.onclick = () => fn(b.dataset.k); }); };
+  function draw() {
+    clearTimeout(timer);
+    const L = list(), s = L[i];
+    seg($("#segPhone"), [["android", "Android"], ["iphone", "iPhone"], ["enviar", "Enviar"]], who, (k) => { who = k; i = 0; draw(); });
+    seg($("#segPart"), Object.entries(PARTS), part, (k) => { part = k; i = 0; draw(); });
+    $("#segPart").hidden = who === "enviar";
+    $("#stage").innerHTML = s[2]();
+    $("#cap").innerHTML = `<div class="n">Paso ${i + 1} de ${L.length}</div><h1>${s[0]}</h1><p>${s[1]}</p>`;
+    $("#dots").innerHTML = L.map((_, j) => `<button class="${j <= i ? "on" : ""}" aria-label="Paso ${j + 1}"><i></i></button>`).join("");
+    $("#dots").querySelectorAll("button").forEach((b, j) => { b.onclick = () => { playing = false; i = j; draw(); }; });
+    $("#prev").disabled = i === 0; $("#prev").style.opacity = i ? 1 : .45;
+    $("#next").textContent = i < L.length - 1 ? "Siguiente" : "Repetir";
+    $("#play").textContent = playing ? "Pausar" : "Reproducir";
+    if (playing) timer = setTimeout(() => { if (i < list().length - 1) { i++; draw(); } else { playing = false; $("#play").textContent = "Reproducir"; } }, 6000);
+  }
+  $("#prev").onclick = () => { playing = false; if (i) i--; draw(); };
+  $("#next").onclick = () => { playing = false; i = i < list().length - 1 ? i + 1 : 0; draw(); };
+  $("#play").onclick = () => { playing = !playing; if (playing && i === list().length - 1) i = 0; draw(); };
+  $("#credit").textContent = CREDIT;
+  $("#web").hidden = false; draw();
+}
+</script>
+</body>
+</html>
