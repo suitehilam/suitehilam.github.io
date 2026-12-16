@@ -1,0 +1,5 @@
+# claves de firma Android: nunca al repositorio (van como secretos de GitHub)
+*.keystore
+*.jks
+android/*
+!android/twa-manifest.json

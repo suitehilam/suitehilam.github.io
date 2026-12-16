@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "cl.hilam.visor",
+      "sha256_cert_fingerprints": [
+        "REEMPLAZAR:SHA-256:DE:LA:CLAVE:DE:FIRMA:DE:LA:APP:(Play Console > Integridad de la app > Firma de apps)"
+      ]
+    }
+  }
+]
