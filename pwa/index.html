@@ -14,6 +14,8 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--sans); }
   body { -webkit-tap-highlight-color: transparent; }
+  html { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }   /* como app: el texto no se selecciona */
+  input, textarea { -webkit-user-select: text; user-select: text; }
   button { font: inherit; color: inherit; cursor: pointer; }
   .top { min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; padding-top: env(safe-area-inset-top);
     background: var(--panel); border-bottom: 1px solid var(--line); }
@@ -117,7 +119,7 @@
 <div id="msg" hidden></div>
 <script>
 "use strict";
-const APP_VERSION = "1.6.0";
+const APP_VERSION = "1.6.1";
 // La app se mudó a la organización: la instalación en la dirección antigua queda obsoleta y guía la mudanza (respaldo →
 // app nueva → importar). Lo guardado en un teléfono pertenece a la dirección de la app: sin respaldo se perdería.
 const NEW_HOME = "https://suitehilam.github.io/";
@@ -428,7 +430,8 @@ function show(f, piece) {
   // misma página que en el PC y en Chrome: la app solo agrega window.HILAM_APP (y LF_APP para Láminas), que habilitan la
   // cámara y la revisión en terreno. Un .html que no es de la suite se abre aislado (sandbox, sin el origen de la app).
   const app = `{version:${JSON.stringify(APP_VERSION)},platform:"pwa"}`;
-  const flag = `<script>window.HILAM_APP=${app};window.LF_APP=window.HILAM_APP;<\/script>`;
+  const flag = `<script>window.HILAM_APP=${app};window.LF_APP=window.HILAM_APP;<\/script>` +   // y, dentro de la app, el texto no se selecciona (salvo donde se escribe)
+    `<style>html,body,body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}body input,body textarea,body [contenteditable],body [contenteditable] *{-webkit-user-select:text!important;user-select:text!important}</style>`;
   const html = f.trusted === false ? f.html : (/<head[^>]*>/i.test(f.html) ? f.html.replace(/<head[^>]*>/i, (h) => h + flag) : flag + f.html);
   if (blobUrl) URL.revokeObjectURL(blobUrl);
   blobUrl = URL.createObjectURL(new Blob([html], { type: "text/html" }));
