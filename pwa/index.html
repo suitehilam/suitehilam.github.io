@@ -27,7 +27,6 @@
   .btn { border: 1px solid var(--line2); background: var(--panel); padding: 9px 14px; border-radius: 8px; }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
   .btn.danger { color: #b42318; border-color: rgba(180,35,24,.35); }
-  .scanbtn { display: flex; width: 100%; justify-content: center; gap: 8px; padding: 13px; font-size: 15px; margin: 0 0 10px; }
   #scan { position: fixed; inset: 0; z-index: 20; background: #000; display: flex; flex-direction: column; }
   #scan[hidden] { display: none; }
   #scan video { flex: 1; min-height: 0; width: 100%; object-fit: cover; }
@@ -38,7 +37,6 @@
   #msg[hidden] { display: none; }
   main { max-width: 640px; margin: 0 auto; padding: 16px 16px 40px; }
   main[hidden] { display: none; }
-  .open { display: flex; width: 100%; justify-content: center; gap: 8px; padding: 15px; font-size: 16px; margin: 2px 0 10px; }
   .store { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: center; margin: 0 2px 6px; }
   .store i { width: 8px; height: 8px; border-radius: 50%; background: #2f9e44; flex: none; }
   .store.warn i { background: #f59f00; }
@@ -74,6 +72,50 @@
   .moved h2 { margin: 0 0 6px; color: #b4500f; }
   .moved ol { padding-left: 20px; margin: 8px 0 0; } .moved li { margin: 8px 0; } .moved .btn { margin-top: 4px; }
   .bk { display: flex; gap: 8px; flex-wrap: wrap; } .bk small { flex-basis: 100%; color: var(--muted); }
+  /* acciones de inicio: abrir (principal) y escanear, lado a lado */
+  .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 2px 0 8px; }
+  .acts .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 13px 8px; font-size: 15px; font-weight: 600; border-radius: 10px; min-height: 64px; }
+  .acts .btn small { font-weight: 400; font-size: 12px; opacity: .85; }
+  /* proyectos: el centro del inicio */
+  .phero { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 18px 0 8px; }
+  .phero h1 { font-size: 20px; margin: 0; }
+  .phero span { color: var(--muted); font-size: 12px; text-align: right; }
+  .find { width: 100%; padding: 10px 12px; border: 1px solid var(--line2); border-radius: 9px; font: inherit; background: var(--panel); margin: 0 0 8px; }
+  .find[hidden] { display: none; }
+  .pcard { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; background: var(--panel); border: 1px solid var(--line);
+    border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 12px 12px 14px; margin-bottom: 8px; cursor: pointer; }
+  .pcard .t { font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pcard .t code { font: 700 13px var(--mono); color: #b4500f; margin-right: 6px; }
+  .pcard .k { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .pcard .n { color: var(--muted); font-size: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .pcard .side { grid-row: 1 / 4; grid-column: 2; color: var(--muted); font-size: 20px; }
+  .empty-p { background: var(--panel); border: 1px dashed var(--line2); border-radius: 10px; padding: 16px; color: var(--muted); text-align: center; }
+  .empty-p b { color: var(--ink); display: block; margin-bottom: 4px; }
+  /* resumen del proyecto */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 4px; }
+  .kpis div { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 8px 6px; text-align: center; }
+  .kpis b { display: block; font-size: 20px; line-height: 1.1; }
+  .kpis small { color: var(--muted); font-size: 11px; }
+  .kpis .g b { color: #2b8a3e; } .kpis .r b { color: #c92a2a; }
+  /* ayuda y respaldo: plegados, al final */
+  .tools { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 4px; }
+  .guide { display: grid; gap: 8px; margin: 0 0 8px; }
+  .guide a { color: inherit; }
+  .guide .pdf { display: flex; align-items: center; gap: 10px; text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; }
+  .guide b { font-size: 14px; } .guide small { color: var(--muted); font-size: 12px; }
+  .guide .pdf i { font: 700 11px var(--sans); font-style: normal; color: #fff; background: #c92a2a; border-radius: 5px; width: 32px; height: 32px; display: grid; place-items: center; flex: none; }
+  .guide .pdf > span:not(.pdfacts) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .guide .pdf em { font-style: normal; color: var(--accent); font-weight: 600; font-size: 13px; }
+  .guide .box { flex-wrap: wrap; }
+  .pdfacts { display: flex; gap: 6px; flex-basis: 100%; padding-left: 42px; }
+  .pdfacts .btn { flex: 1; text-align: center; text-decoration: none; padding: 8px 10px; font-weight: 600; }
+  details.fold { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  details.fold summary { list-style: none; padding: 12px 14px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; }
+  details.fold summary::-webkit-details-marker { display: none; }
+  details.fold summary::after { content: "+"; color: var(--muted); font-weight: 400; font-size: 18px; line-height: 1; }
+  details.fold[open] summary::after { content: "–"; }
+  details.fold .in { padding: 0 14px 12px; }
+  details.fold .help { padding-left: 18px; margin: 0; }
 </style>
 </head>
 <body>
@@ -93,24 +135,39 @@
       <li>Cuando veas tus proyectos en la app nueva, <b>desinstala esta</b> (mantén presionado su ícono → Desinstalar).</li>
     </ol>
   </section>
-  <button class="btn primary open" id="openBtn">Abrir visor (.html)</button>
-  <button class="btn scanbtn" id="scanBtn">Escanear QR de una pieza</button>
-  <div class="store" id="store"></div>
+  <div class="acts">
+    <button class="btn primary" id="openBtn">Abrir visor<small>archivo .html</small></button>
+    <button class="btn" id="scanBtn">Escanear QR<small>de una pieza</small></button>
+  </div>
   <div class="err" id="err" hidden></div>
-  <h2>Proyectos</h2>
+  <div class="phero"><h1>Proyectos</h1><span id="ptotals"></span></div>
+  <input class="find" id="find" type="search" placeholder="Buscar proyecto por código o nombre" autocomplete="off" hidden>
   <div id="projects"></div>
-  <h2>Respaldo</h2>
-  <div class="bk"><button class="btn" id="backupBtn">Respaldar mis visores</button><button class="btn" id="importBtn">Importar respaldo</button>
-    <small>Un archivo con todos los visores, revisiones y control de calidad de este teléfono: para no perderlos si se borra la app o para pasarlos a otro teléfono.</small></div>
-  <h2>Cómo abrir un visor</h2>
-  <ul class="help">
-    <li><b>Compartir:</b> desde WhatsApp, Teams, correo o Archivos, toca el archivo del visor (<code>.html</code>) → Compartir → <b>Visor HILAM</b>.</li>
-    <li><b>Abrir visor:</b> el botón de arriba busca el archivo en el teléfono.</li>
-    <li>Abre los visores de la suite: Láminas, Reporte de Control, Control de comentarios, Estudio de montaje y Truck Optimizer. Cada uno queda en su proyecto, con las revisiones hechas en terreno.</li>
-    <li>Todo queda en este teléfono. No se sube a ningún servidor.</li>
-    <li><b>Escanear QR de una pieza:</b> el QR de Cadwork lleva el GUID del proyecto y el n.º de producción. La app busca el visor de Láminas de ese proyecto y abre la pieza. Si el visor se exportó antes de esta versión, expórtalo de nuevo para que traiga el GUID.</li>
-    <li><b>Cámara</b> (Láminas, botón con ícono de cámara): realidad aumentada o escanear el QR de una pieza. En realidad aumentada, la pieza —o el proyecto con la pieza destacada— a escala real sobre el suelo, sin marcadores. Apunta al piso, toca para dejarla y recórrela; un dedo la mueve y dos la giran. Requiere «Servicios de Google Play para RA».</li>
-  </ul>
+  <div class="store" id="store"></div>
+
+  <section class="tools">
+    <h2>Ayuda</h2>
+    <div class="guide">
+      <a class="pdf" href="guia.html"><i style="background:var(--accent)">▶</i><span><b>Guía paso a paso</b><small>Instalar, abrir y enviar visores, con animaciones</small></span><em>Ver</em></a>
+      <div class="pdf box"><i>PDF</i><span><b>Instructivo en PDF</b><small>3 hojas carta, para imprimir o enviar</small></span>
+        <span class="pdfacts"><a class="btn" id="pdfDown" href="Instructivo_Visor_HILAM.pdf" download="Instructivo_Visor_HILAM.pdf">Descargar</a><button class="btn" id="pdfShare" hidden>Enviar</button></span></div>
+    </div>
+    <details class="fold"><summary>Cómo abrir un visor</summary><div class="in"><ul class="help">
+      <li><b>Compartir:</b> desde WhatsApp, Teams, correo o Archivos, toca el archivo del visor (<code>.html</code>) → Compartir → <b>Visor HILAM</b>.</li>
+      <li><b>Abrir visor:</b> el botón naranja busca el archivo en el teléfono.</li>
+      <li>Sirve para Láminas, Reporte de Control, Control de comentarios, Estudio de montaje y Truck Optimizer. Cada visor queda en su proyecto, con las revisiones hechas en terreno.</li>
+      <li>Todo queda en este teléfono. No se sube a ningún servidor.</li>
+    </ul></div></details>
+    <details class="fold"><summary>QR, cámara y realidad aumentada</summary><div class="in"><ul class="help">
+      <li><b>Escanear QR:</b> el QR de Cadwork lleva el GUID del proyecto y el n.º de producción. La app busca el visor de Láminas de ese proyecto y abre la pieza. Si el visor se exportó antes de que existiera el GUID, expórtalo de nuevo.</li>
+      <li><b>Cámara</b> (en Láminas, botón con ícono de cámara): realidad aumentada o escanear el QR de una pieza.</li>
+      <li><b>Realidad aumentada:</b> la pieza —o el proyecto con la pieza destacada— a escala real sobre el suelo. Apunta al piso, toca para dejarla; un dedo la mueve y dos la giran. Requiere «Servicios de Google Play para RA».</li>
+    </ul></div></details>
+    <details class="fold" id="bkFold"><summary>Respaldo y cambio de teléfono</summary><div class="in bk">
+      <small style="margin-bottom:4px">Un archivo con todos los visores, revisiones y control de calidad de este teléfono: para no perderlos si se borra la app o para pasarlos a otro teléfono.</small>
+      <button class="btn" id="backupBtn">Respaldar mis visores</button><button class="btn" id="importBtn">Importar respaldo</button>
+    </div></details>
+  </section>
   <p class="ver" id="ver"></p>
 </main>
 <main id="project" hidden></main>
@@ -119,7 +176,7 @@
 <div id="msg" hidden></div>
 <script>
 "use strict";
-const APP_VERSION = "1.6.1";
+const APP_VERSION = "1.7.0";
 // La app se mudó a la organización: la instalación en la dirección antigua queda obsoleta y guía la mudanza (respaldo →
 // app nueva → importar). Lo guardado en un teléfono pertenece a la dirección de la app: sin respaldo se perdería.
 const NEW_HOME = "https://suitehilam.github.io/";
@@ -328,12 +385,33 @@ let renderSeq = 0;                                     // si dos dibujos se cruz
 async function renderHome() {
   const my = ++renderSeq, ps = await projects();
   if (my !== renderSeq) return;
-  $("#projects").innerHTML = ps.length ? ps.map((p) => {
-    const kinds = [...new Set(p.files.map((f) => f.viewer))].map((v) => `<span class="tag ${v}">${esc(VIEWERS[v])}</span>`).join("");
-    return `<div class="card" data-project="${esc(p.key)}"><b>${esc(ptitle(p))}</b>` +
-      `<small>${kinds}${p.files.length} ${p.files.length === 1 ? "visor" : "visores"} · ${p.revs.length} ${p.revs.length === 1 ? "revisión" : "revisiones"}${p.last ? " · " + fmtDate(p.last) : ""}</small>` +
-      `<span class="side">›</span></div>`;
-  }).join("") : `<p class="empty">Todavía no has abierto ningún visor.</p>`;
+  const nf = ps.reduce((s, p) => s + p.files.length, 0), nr = ps.reduce((s, p) => s + p.revs.length, 0);
+  $("#ptotals").textContent = ps.length ? `${ps.length} ${ps.length === 1 ? "proyecto" : "proyectos"} · ${nf} ${nf === 1 ? "visor" : "visores"} · ${nr} ${nr === 1 ? "revisión" : "revisiones"}` : "";
+  const find = $("#find"); find.hidden = ps.length < 4;               // el buscador aparece cuando la lista ya es larga
+  const q = find.hidden ? "" : find.value.trim().toLowerCase();
+  const shown = q ? ps.filter((p) => ptitle(p).toLowerCase().includes(q)) : ps;
+  $("#projects").innerHTML = !ps.length
+    ? `<div class="empty-p"><b>Todavía no hay proyectos</b>Abre o comparte un visor (.html) y quedará ordenado en su proyecto, junto con sus revisiones en terreno.</div>`
+    : !shown.length ? `<p class="empty">Ningún proyecto coincide con «${esc(q)}».</p>`
+    : shown.map((p) => {
+      const kinds = [...new Set(p.files.map((f) => f.viewer))].map((v) => `<span class="tag ${v}">${esc(VIEWERS[v])}</span>`).join("");
+      const s = revStats(p.revs);
+      const title = p.code && p.name ? `<code>${esc(p.code)}</code>${esc(p.name)}` : esc(ptitle(p));
+      return `<div class="pcard" data-project="${esc(p.key)}"><div class="t">${title}</div>` +
+        (kinds ? `<div class="k">${kinds}</div>` : "") +
+        `<div class="n"><span>${p.files.length} ${p.files.length === 1 ? "visor" : "visores"}</span>` +
+        `<span>${p.revs.length} ${p.revs.length === 1 ? "revisión" : "revisiones"}${s.no ? ` · <span class="no">${s.no} con observaciones</span>` : ""}</span>` +
+        `${p.last ? `<span>${fmtDate(p.last)}</span>` : ""}</div><span class="side">›</span></div>`;
+    }).join("");
+}
+// resultado de las revisiones de un proyecto: conformes, con observaciones (no conforme o retrabajo) y pendientes
+function revStats(revs) {
+  let ok = 0, no = 0;
+  for (const r of revs) {
+    if (r.result === "conforme" || (!r.result && r.ok && !r.no)) ok++;
+    else if (r.result === "no_conforme" || r.result === "retrabajo" || (!r.result && r.no)) no++;
+  }
+  return { ok, no, pend: revs.length - ok - no };
 }
 let curProject = null;
 async function renderProject(key) {
@@ -342,7 +420,11 @@ async function renderProject(key) {
   if (!p) { if (history.state && history.state.project) history.back(); else showHome(); return; }   // el proyecto quedó vacío
   curProject = key;
   let h = `<div class="phead"><button class="link" data-act="home">‹ Proyectos</button></div>` +
-    `<div class="ptitle">${esc(ptitle(p))}</div><p class="psub">${p.files.length} ${p.files.length === 1 ? "visor" : "visores"} · ${p.revs.length} ${p.revs.length === 1 ? "revisión" : "revisiones"}</p>`;
+    `<div class="ptitle">${esc(ptitle(p))}</div>${p.last ? `<p class="psub">Última actividad: ${fmtDate(p.last)}</p>` : ""}`;
+  const s = revStats(p.revs);
+  h += `<div class="kpis"><div><b>${p.files.length}</b><small>${p.files.length === 1 ? "visor" : "visores"}</small></div>` +
+    `<div><b>${p.revs.length}</b><small>${p.revs.length === 1 ? "revisión" : "revisiones"}</small></div>` +
+    `<div class="g"><b>${s.ok}</b><small>conformes</small></div><div class="r"><b>${s.no}</b><small>con observ.</small></div></div>`;
   // dentro de un proyecto, de cada visor con clave (p. ej. los envíos 1-5 de carga) la versión más alta es la vigente
   const newest = {};
   for (const f of p.files) if (f.clave) { const n = verNum(f.version); if (!(f.clave in newest) || n > newest[f.clave].n) newest[f.clave] = { n, v: f.version }; }
@@ -366,6 +448,17 @@ async function renderProject(key) {
 function showHome() { curProject = null; $("#project").hidden = true; $("#home").hidden = false; renderHome(); persist(); }
 function goProject(key) { history.pushState({ project: key }, "", location.pathname + "#proyecto"); renderProject(key); }
 
+$("#find").addEventListener("input", () => renderHome());
+// el instructivo en PDF: «Descargar» es un enlace normal; «Enviar» lo pasa a WhatsApp, Teams o correo (si el teléfono comparte archivos)
+const PDF_NAME = "Instructivo_Visor_HILAM.pdf";
+if (navigator.canShare && navigator.canShare({ files: [new File([""], PDF_NAME, { type: "application/pdf" })] })) $("#pdfShare").hidden = false;
+$("#pdfShare").addEventListener("click", async () => {
+  try {
+    const r = await fetch(PDF_NAME); if (!r.ok) throw new Error(r.status);
+    const file = new File([await r.blob()], PDF_NAME, { type: "application/pdf" });
+    await navigator.share({ files: [file], title: "Instructivo Visor HILAM" });
+  } catch (e) { if (e.name !== "AbortError") msg("No se pudo enviar el instructivo. Usa «Descargar» (necesita conexión la primera vez)."); }
+});
 $("#projects").addEventListener("click", (e) => { const c = e.target.closest("[data-project]"); if (c) goProject(c.dataset.project); });
 $("#project").addEventListener("click", async (e) => {
   const act = e.target.closest("[data-act]"), df = e.target.closest("[data-delfile]"), dr = e.target.closest("[data-delrev]");
@@ -570,6 +663,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
   if (qs.has("share")) history.replaceState(null, "", location.pathname);
   if (qs.has("importar") && !OBSOLETE) {              // llegó desde la app antigua (mudanza)
     history.replaceState(null, "", location.pathname);
+    $("#bkFold").open = true;
     setTimeout(() => { $("#importBtn").scrollIntoView({ block: "center" }); msg("Bienvenido a la nueva dirección. Instala la app y toca «Importar respaldo» para traer tus visores.", 12000); }, 300);
   }
   await migrate();
