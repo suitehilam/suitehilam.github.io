@@ -68,6 +68,14 @@
   #viewer { position: fixed; inset: 0; background: #fff; z-index: 5; }
   #viewer[hidden] { display: none; }
   #frame { border: 0; width: 100%; height: 100%; display: block; }
+  /* iPhone / iPad: no hay botón «atrás» del sistema; una barra de la app, sobre el visor (no lo tapa), permite volver */
+  #backBar { display: none; }
+  #viewer.ios:not([hidden]) { display: flex; flex-direction: column; }
+  #viewer.ios #frame { flex: 1; min-height: 0; height: auto; }
+  #viewer.ios #backBar { display: flex; align-items: center; gap: 8px; flex: none; background: var(--panel); border-bottom: 1px solid var(--line);
+    padding: env(safe-area-inset-top) max(14px, env(safe-area-inset-right)) 0 max(4px, env(safe-area-inset-left)); }
+  #backBtn { border: 0; background: none; color: #b4500f; font-weight: 600; font-size: 16px; min-height: 44px; padding: 0 12px; white-space: nowrap; }
+  #backName { flex: 1; min-width: 0; text-align: right; color: var(--muted); font: 12px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ver { color: var(--muted); font-size: 11px; text-align: center; margin-top: 30px; }
   .moved { border: 2px solid var(--accent); border-radius: 12px; padding: 12px 14px; margin: 4px 0 14px; background: #fff7f0; }
   .moved h2 { margin: 0 0 6px; color: #b4500f; }
@@ -173,12 +181,12 @@
   <p class="ver" id="ver"></p>
 </main>
 <main id="project" hidden></main>
-<div id="viewer" hidden></div>
+<div id="viewer" hidden><div id="backBar"><button id="backBtn">‹ Volver</button><span id="backName"></span></div></div>
 <div id="scan" hidden><video id="scanVideo" playsinline muted></video><div class="frame"></div><div class="bar"><span id="scanHint">Apunta al QR de la pieza</span><button class="btn" id="scanTyped">Escribir n.º</button><button class="btn" id="scanClose">Cerrar</button></div></div>
 <div id="msg" hidden></div>
 <script>
 "use strict";
-const APP_VERSION = "1.7.2";
+const APP_VERSION = "1.7.3";
 // La app se mudó a la organización: la instalación en la dirección antigua queda obsoleta y guía la mudanza (respaldo →
 // app nueva → importar). Lo guardado en un teléfono pertenece a la dirección de la app: sin respaldo se perdería.
 const NEW_HOME = "https://suitehilam.github.io/";
@@ -516,6 +524,9 @@ Proyectos: ${ps.join(" | ")}` : ""), f.code ? `${f.code} · ${f.pname}` : "");
 });
 
 // ---- abrir un visor
+// iPhone e iPad (el iPad se presenta como Mac, pero con pantalla táctil): muestran la barra «‹ Volver»
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+$("#viewer").classList.toggle("ios", IOS);
 let blobUrl = null, curFileId = null, curTrusted = false;
 function showError(t) { const e = $("#err"); e.textContent = t; e.hidden = !t; if (t) { $("#project").hidden = true; $("#home").hidden = false; e.scrollIntoView({ block: "center" }); } }
 async function receive(name, html) {
@@ -550,6 +561,7 @@ function show(f, piece) {
   fr.src = blobUrl + (piece ? "#" + encodeURIComponent(piece) : "");
   $("#viewer").appendChild(fr);
   $("#viewer").hidden = false;
+  $("#backName").textContent = f.name;
   document.title = f.name; curFileId = f.id; curTrusted = f.trusted !== false;
   if (!history.state || !history.state.viewer) history.pushState({ viewer: true, project: f.pkey }, "", location.pathname + "#visor");
 }
@@ -559,6 +571,8 @@ function closeViewer() {
   if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
   document.title = "Visor HILAM"; curFileId = null;
 }
+// «‹ Volver» del iPhone: cierra el visor y hace lo mismo que el «atrás» de Android (proyecto, o inicio si el archivo recién llegó)
+$("#backBtn").addEventListener("click", () => { closeViewer(); history.back(); });
 // «atrás» de Android: cierra la cámara (si el visor la tiene abierta), luego el visor y luego el proyecto
 window.addEventListener("popstate", (e) => {
   if (swallowPop) { swallowPop = false; const a = afterPop; afterPop = null; if (a) a(); return; }   // volver del escáner: no cierra nada

@@ -69,7 +69,9 @@ proyecto que sus láminas, informes y comentarios.
   abrir una exportación nueva del mismo proyecto. Quedan solo en ese teléfono.
 - **Almacenamiento persistente:** la app lo pide al abrir (`navigator.storage.persist`). Con la app instalada, Chrome
   normalmente lo concede y Android ya no borra los datos aunque falte espacio; el inicio lo muestra (verde: protegido).
-- **Atrás de Android:** cierra la realidad aumentada, luego el visor, luego el proyecto. No hay botón «←» propio.
+- **Atrás de Android:** cierra la realidad aumentada, luego el visor, luego el proyecto. En Android no hay botón «←» propio.
+- **Volver en iPhone / iPad:** no tienen botón del sistema, así que la app muestra sobre el visor una barra «‹ Volver»
+  (solo en esos equipos). Sirve para todos los visores, también los ya exportados: no hay que volver a exportar.
 
 ## Qué hay en el repositorio
 
