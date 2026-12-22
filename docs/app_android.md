@@ -59,9 +59,10 @@ proyecto que sus láminas, informes y comentarios.
 
 ## Proyectos, visores y revisiones
 - **Inicio:** «Abrir visor» y «Escanear QR» arriba; luego los **proyectos** (código, tipos de visor, visores, revisiones
-  y cuántas tienen observaciones), con totales y un buscador cuando hay 4 o más. Al final, plegado: **Ayuda** (guía paso a
+  y cuántas están observadas), con totales y un buscador cuando hay 4 o más. Al final, plegado: **Ayuda** (guía paso a
   paso, instructivo PDF para descargar o enviar, cómo abrir un visor, QR y cámara) y **Respaldo**.
-- **Proyecto:** un resumen (visores, revisiones, conformes, con observaciones) y sus **visores** (tipo, fecha de exportación, tamaño; abrir, ⇄ mover a otro proyecto, ✕ eliminar) y sus
+- **Proyecto:** un resumen de revisiones (conformes: solo con ese resultado marcado; observadas: no conforme, retrabajo o,
+  sin resultado, algún ✗ o incidencia; el resto, sin resultado) y sus **visores** (tipo, fecha de exportación, tamaño; abrir, ⇄ mover a otro proyecto, ✕ eliminar) y sus
   **revisiones en terreno** (pieza, ✓ / ✗, fecha, observación; tocarla abre el visor en esa pieza). «Eliminar
   proyecto» borra sus visores y revisiones del teléfono.
 - **Revisiones:** se hacen en la ficha de la pieza dentro del visor y se guardan por proyecto y pieza. Siguen ahí al

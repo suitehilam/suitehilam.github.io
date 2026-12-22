@@ -32,6 +32,7 @@
   #scan video { flex: 1; min-height: 0; width: 100%; object-fit: cover; }
   #scan .bar { padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); background: #101820; color: #fff; display: flex; gap: 10px; align-items: center; }
   #scan .bar span { flex: 1; font-size: 13px; }
+  #scan .bar .btn { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.45); color: #fff; font-weight: 600; white-space: nowrap; }   /* la barra es oscura: los botones no heredan blanco sobre blanco */
   #scan .frame { position: absolute; left: 50%; top: 38%; width: 62vmin; height: 62vmin; transform: translate(-50%, -50%); border: 3px solid var(--accent); border-radius: 14px; pointer-events: none; }
   #msg { position: fixed; left: 12px; right: 12px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 30; background: #17212b; color: #fff; padding: 12px 14px; border-radius: 10px; font-size: 14px; }
   #msg[hidden] { display: none; }
@@ -71,23 +72,24 @@
   .moved { border: 2px solid var(--accent); border-radius: 12px; padding: 12px 14px; margin: 4px 0 14px; background: #fff7f0; }
   .moved h2 { margin: 0 0 6px; color: #b4500f; }
   .moved ol { padding-left: 20px; margin: 8px 0 0; } .moved li { margin: 8px 0; } .moved .btn { margin-top: 4px; }
+  .bk .btn { min-height: 44px; }
   .bk { display: flex; gap: 8px; flex-wrap: wrap; } .bk small { flex-basis: 100%; color: var(--muted); }
   /* acciones de inicio: abrir (principal) y escanear, lado a lado */
   .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 2px 0 8px; }
   .acts .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 13px 8px; font-size: 15px; font-weight: 600; border-radius: 10px; min-height: 64px; }
-  .acts .btn small { font-weight: 400; font-size: 12px; opacity: .85; }
+  .acts .btn small { font-weight: 400; font-size: 12px; }
   /* proyectos: el centro del inicio */
   .phero { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 18px 0 8px; }
   .phero h1 { font-size: 20px; margin: 0; }
   .phero span { color: var(--muted); font-size: 12px; text-align: right; }
-  .find { width: 100%; padding: 10px 12px; border: 1px solid var(--line2); border-radius: 9px; font: inherit; background: var(--panel); margin: 0 0 8px; }
+  .find { width: 100%; padding: 10px 12px; border: 1px solid var(--line2); border-radius: 9px; font: 16px var(--sans); background: var(--panel); margin: 0 0 8px; }   /* 16 px: con menos, el iPhone acerca la pantalla al escribir */
   .find[hidden] { display: none; }
   .pcard { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; background: var(--panel); border: 1px solid var(--line);
     border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 12px 12px 14px; margin-bottom: 8px; cursor: pointer; }
   .pcard .t { font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pcard .t code { font: 700 13px var(--mono); color: #b4500f; margin-right: 6px; }
-  .pcard .k { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .pcard .n { color: var(--muted); font-size: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .pcard .k { display: flex; flex-wrap: wrap; gap: 4px 0; }
+  .pcard .n { color: var(--muted); font-size: 12px; display: flex; gap: 2px 10px; flex-wrap: wrap; }
   .pcard .side { grid-row: 1 / 4; grid-column: 2; color: var(--muted); font-size: 20px; }
   .empty-p { background: var(--panel); border: 1px dashed var(--line2); border-radius: 10px; padding: 16px; color: var(--muted); text-align: center; }
   .empty-p b { color: var(--ink); display: block; margin-bottom: 4px; }
@@ -105,10 +107,10 @@
   .guide b { font-size: 14px; } .guide small { color: var(--muted); font-size: 12px; }
   .guide .pdf i { font: 700 11px var(--sans); font-style: normal; color: #fff; background: #c92a2a; border-radius: 5px; width: 32px; height: 32px; display: grid; place-items: center; flex: none; }
   .guide .pdf > span:not(.pdfacts) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-  .guide .pdf em { font-style: normal; color: var(--accent); font-weight: 600; font-size: 13px; }
+  .guide .pdf em { font-style: normal; color: #b4500f; font-weight: 600; font-size: 13px; }
   .guide .box { flex-wrap: wrap; }
   .pdfacts { display: flex; gap: 6px; flex-basis: 100%; padding-left: 42px; }
-  .pdfacts .btn { flex: 1; text-align: center; text-decoration: none; padding: 8px 10px; font-weight: 600; }
+  .pdfacts .btn { flex: 1; text-align: center; text-decoration: none; padding: 11px 10px; font-weight: 600; }
   details.fold { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
   details.fold summary { list-style: none; padding: 12px 14px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; }
   details.fold summary::-webkit-details-marker { display: none; }
@@ -141,7 +143,7 @@
   </div>
   <div class="err" id="err" hidden></div>
   <div class="phero"><h1>Proyectos</h1><span id="ptotals"></span></div>
-  <input class="find" id="find" type="search" placeholder="Buscar proyecto por código o nombre" autocomplete="off" hidden>
+  <input class="find" id="find" type="search" placeholder="Buscar por código o nombre" aria-label="Buscar proyecto por código o nombre" autocomplete="off" hidden>
   <div id="projects"></div>
   <div class="store" id="store"></div>
 
@@ -176,7 +178,7 @@
 <div id="msg" hidden></div>
 <script>
 "use strict";
-const APP_VERSION = "1.7.0";
+const APP_VERSION = "1.7.2";
 // La app se mudó a la organización: la instalación en la dirección antigua queda obsoleta y guía la mudanza (respaldo →
 // app nueva → importar). Lo guardado en un teléfono pertenece a la dirección de la app: sin respaldo se perdería.
 const NEW_HOME = "https://suitehilam.github.io/";
@@ -246,7 +248,8 @@ async function makeBackup() {
   parts.push("]}");
   const d = new Date(), name = `Visores_HILAM_respaldo_${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}.json`;
   const blob = new Blob(parts, { type: "application/json" }), file = new File([blob], name, { type: "application/json" });
-  const what = `${files.length} ${files.length === 1 ? "visor" : "visores"}, ${Object.keys(storage).filter((k) => /^lf_ar:/.test(k)).length} revisiones · ${kb(blob.size)}`;
+  const nrev = Object.keys(storage).filter((k) => /^lf_ar:/.test(k)).length;
+  const what = `${files.length} ${files.length === 1 ? "visor" : "visores"}, ${nrev} ${nrev === 1 ? "revisión" : "revisiones"} · ${kb(blob.size)}`;
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try { await navigator.share({ files: [file], title: name }); msg("Respaldo listo: " + what + "."); return; }
     catch (e) { if (e.name === "AbortError") return; }
@@ -278,7 +281,7 @@ async function importBackup(text) {
   if (fotos.length) { const known = new Set((await idbAll("lf_quality", "fotos")).map((f) => f.id)); await idbPut("lf_quality", "fotos", fotos.filter((f) => !known.has(f.id))).catch(() => {}); }
   await migrate();
   showError(""); showHome();
-  msg(`Respaldo importado: ${added} ${added === 1 ? "visor" : "visores"}${kept ? ` (${kept} ya estaban)` : ""} y ${revs} revisiones.`, 8000);
+  msg(`Respaldo importado: ${added} ${added === 1 ? "visor" : "visores"}${kept ? ` (${kept} ya estaban)` : ""} y ${revs} ${revs === 1 ? "revisión" : "revisiones"}.`, 8000);
 }
 
 async function persist() {
@@ -357,9 +360,11 @@ function allReviews() {
       let r; try { r = JSON.parse(localStorage.getItem(k)); } catch (e) { continue; }
       if (!r || typeof r !== "object") continue;
       const [, proj, piece] = k.split(":");
-      const marks = Object.values(r.items || {});
+      const marks = Object.values(r.items || {}), c = r.cotas || {}, inc = (r.incidencias || []).length;
+      // registro vacío (se marcó algo y se desmarcó): no es una revisión; misma regla que el reporte de calidad de Láminas (qHas)
+      if (!r.result && !marks.length && !inc && !(r.fotos || []).length && !r.note && !(c.largo || c.ancho || c.alto || (c.extra || []).length)) continue;
       out.push({ key: k, viewer: r.viewer || "laminas", project: r.project || proj || "", piece: r.piece || ((piece || "").match(/^n(\d+)_/) || [])[1] || piece,
-        name: r.name || "", result: r.result || "", when: r.when, ok: marks.filter((m) => m === "ok").length, no: marks.filter((m) => m === "no").length, note: r.note || "" });
+        name: r.name || "", pname: r.projectName || "", inc, result: r.result || "", when: r.when, ok: marks.filter((m) => m === "ok").length, no: marks.filter((m) => m === "no").length, note: r.note || "" });
     }
   } catch (e) { /* sin almacenamiento */ }
   return out;
@@ -375,21 +380,27 @@ async function projects() {
   }
   for (const r of revs) {
     const p = get(r.project || "sin-proyecto"); p.revs.push(r);
-    p.code = p.code || (/^\d+$/.test(r.project) ? r.project : ""); p.last = Math.max(p.last, Date.parse(r.when) || 0);
+    p.code = p.code || (/^\d+$/.test(r.project) ? r.project : ""); p.name = p.name || (r.pname !== p.code ? r.pname : "") || (p.code ? "" : r.project); p.last = Math.max(p.last, Date.parse(r.when) || 0);
   }
   for (const p of map.values()) { p.files.sort((a, b) => (b.opened || 0) - (a.opened || 0)); p.revs.sort((a, b) => (Date.parse(b.when) || 0) - (Date.parse(a.when) || 0)); }
   return [...map.values()].sort((a, b) => b.last - a.last);
 }
 const ptitle = (p) => p.code && p.name ? `${p.code} · ${p.name}` : p.code || p.name || "Sin proyecto";
 let renderSeq = 0;                                     // si dos dibujos se cruzan, manda el último
+let homeList = [];                                     // el buscador filtra esto: releer los visores (varios MB) en cada tecla sería lento
+const plain = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 async function renderHome() {
   const my = ++renderSeq, ps = await projects();
   if (my !== renderSeq) return;
+  homeList = ps; drawHome();
+}
+function drawHome() {
+  const ps = homeList;
   const nf = ps.reduce((s, p) => s + p.files.length, 0), nr = ps.reduce((s, p) => s + p.revs.length, 0);
   $("#ptotals").textContent = ps.length ? `${ps.length} ${ps.length === 1 ? "proyecto" : "proyectos"} · ${nf} ${nf === 1 ? "visor" : "visores"} · ${nr} ${nr === 1 ? "revisión" : "revisiones"}` : "";
   const find = $("#find"); find.hidden = ps.length < 4;               // el buscador aparece cuando la lista ya es larga
-  const q = find.hidden ? "" : find.value.trim().toLowerCase();
-  const shown = q ? ps.filter((p) => ptitle(p).toLowerCase().includes(q)) : ps;
+  const q = find.hidden ? "" : find.value.trim(), words = plain(q).split(/\s+/).filter(Boolean);   // sin tildes; todas las palabras
+  const shown = ps.filter((p) => { const t = plain(ptitle(p)); return words.every((w) => t.includes(w)); });
   $("#projects").innerHTML = !ps.length
     ? `<div class="empty-p"><b>Todavía no hay proyectos</b>Abre o comparte un visor (.html) y quedará ordenado en su proyecto, junto con sus revisiones en terreno.</div>`
     : !shown.length ? `<p class="empty">Ningún proyecto coincide con «${esc(q)}».</p>`
@@ -400,18 +411,20 @@ async function renderHome() {
       return `<div class="pcard" data-project="${esc(p.key)}"><div class="t">${title}</div>` +
         (kinds ? `<div class="k">${kinds}</div>` : "") +
         `<div class="n"><span>${p.files.length} ${p.files.length === 1 ? "visor" : "visores"}</span>` +
-        `<span>${p.revs.length} ${p.revs.length === 1 ? "revisión" : "revisiones"}${s.no ? ` · <span class="no">${s.no} con observaciones</span>` : ""}</span>` +
+        `<span>${p.revs.length} ${p.revs.length === 1 ? "revisión" : "revisiones"}${s.no ? ` · <span class="no">${s.no} ${s.no === 1 ? "observada" : "observadas"}</span>` : ""}</span>` +
         `${p.last ? `<span>${fmtDate(p.last)}</span>` : ""}</div><span class="side">›</span></div>`;
     }).join("");
 }
-// resultado de las revisiones de un proyecto: conformes, con observaciones (no conforme o retrabajo) y pendientes
+// Resultado de las revisiones, como el reporte de calidad de Láminas: «conforme» solo si se marcó ese resultado. Unos ✓ sin
+// resultado no bastan (el visor no guarda cuántos puntos quedaron pendientes). Observada = no conforme, retrabajo o, sin
+// resultado, algún ✗ o incidencia. ok + no + sin = total.
 function revStats(revs) {
   let ok = 0, no = 0;
   for (const r of revs) {
-    if (r.result === "conforme" || (!r.result && r.ok && !r.no)) ok++;
-    else if (r.result === "no_conforme" || r.result === "retrabajo" || (!r.result && r.no)) no++;
+    if (r.result === "conforme") ok++;
+    else if (r.result || r.no || r.inc) no++;
   }
-  return { ok, no, pend: revs.length - ok - no };
+  return { ok, no, sin: revs.length - ok - no };
 }
 let curProject = null;
 async function renderProject(key) {
@@ -422,14 +435,14 @@ async function renderProject(key) {
   let h = `<div class="phead"><button class="link" data-act="home">‹ Proyectos</button></div>` +
     `<div class="ptitle">${esc(ptitle(p))}</div>${p.last ? `<p class="psub">Última actividad: ${fmtDate(p.last)}</p>` : ""}`;
   const s = revStats(p.revs);
-  h += `<div class="kpis"><div><b>${p.files.length}</b><small>${p.files.length === 1 ? "visor" : "visores"}</small></div>` +
-    `<div><b>${p.revs.length}</b><small>${p.revs.length === 1 ? "revisión" : "revisiones"}</small></div>` +
-    `<div class="g"><b>${s.ok}</b><small>conformes</small></div><div class="r"><b>${s.no}</b><small>con observ.</small></div></div>`;
+  if (p.revs.length) h += `<div class="kpis"><div><b>${p.revs.length}</b><small>${p.revs.length === 1 ? "revisión" : "revisiones"}</small></div>` +
+    `<div class="g"><b>${s.ok}</b><small>${s.ok === 1 ? "conforme" : "conformes"}</small></div><div class="r"><b>${s.no}</b><small>${s.no === 1 ? "observada" : "observadas"}</small></div>` +
+    `<div><b>${s.sin}</b><small>sin resultado</small></div></div>`;
   // dentro de un proyecto, de cada visor con clave (p. ej. los envíos 1-5 de carga) la versión más alta es la vigente
   const newest = {};
   for (const f of p.files) if (f.clave) { const n = verNum(f.version); if (!(f.clave in newest) || n > newest[f.clave].n) newest[f.clave] = { n, v: f.version }; }
   const old = (f) => !!f.clave && verNum(f.version) < newest[f.clave].n;
-  h += `<h2>Visores</h2>` + (p.files.length ? p.files.map((f) =>
+  h += `<h2>Visores<span>${p.files.length}</span></h2>` + (p.files.length ? p.files.map((f) =>
     `<div class="card${old(f) ? " old" : ""}" data-file="${esc(f.id)}"${old(f) ? ` data-newest="${esc(newest[f.clave].v)}"` : ""}><b class="mono">${esc(f.name)}</b>` +
     `<small><span class="tag ${f.viewer}">${esc(VIEWERS[f.viewer])}</span>${f.version ? `<span class="vtag">${esc(f.version)}</span>` : ""}` +
     `${old(f) ? `<span class="prev">anterior</span>` : ""}${f.date ? "exportado " + esc(f.date) + " · " : ""}abierto ${fmtDate(f.opened)} · ${kb(f.size)}</small>` +
@@ -438,7 +451,7 @@ async function renderProject(key) {
     : `<p class="empty">Sin visores guardados.</p>`);
   h += `<h2>Revisiones en terreno</h2>` + (p.revs.length ? p.revs.map((r) =>
     `<div class="card" data-rev="${esc(r.key)}"><b><span class="tag ${r.viewer}">${esc(VIEWERS[r.viewer] || "Visor")}</span>${esc(r.piece)} ${esc(r.name)}</b>` +
-    `<small>${r.result ? `<b>${esc(({ conforme: "Conforme", no_conforme: "No conforme", retrabajo: "Retrabajo" })[r.result] || r.result)}</b> · ` : ""}<span class="ok">✓ ${r.ok}</span> · <span class="no">✗ ${r.no}</span>${r.when ? " · " + fmtDate(r.when) : ""}${r.note ? " · " + esc(r.note.slice(0, 60)) : ""}</small>` +
+    `<small>${r.result ? `<b>${esc(({ conforme: "Conforme", no_conforme: "No conforme", retrabajo: "Retrabajo" })[r.result] || r.result)}</b> · ` : ""}<span class="ok">✓ ${r.ok}</span> · <span class="no">✗ ${r.no}</span>${r.inc ? ` · <span class="no">${r.inc} ${r.inc === 1 ? "incidencia" : "incidencias"}</span>` : ""}${r.when ? " · " + fmtDate(r.when) : ""}${r.note ? " · " + esc(r.note.slice(0, 60)) : ""}</small>` +
     `<span class="side"><button class="del" data-delrev="${esc(r.key)}" aria-label="Eliminar">✕</button></span></div>`).join("")
     : `<p class="empty">Sin revisiones. Se hacen en la ficha de cada pieza, dentro del visor.</p>`);
   h += `<p style="margin-top:26px"><button class="btn danger" data-act="delproject">Eliminar proyecto</button></p>`;
@@ -448,7 +461,7 @@ async function renderProject(key) {
 function showHome() { curProject = null; $("#project").hidden = true; $("#home").hidden = false; renderHome(); persist(); }
 function goProject(key) { history.pushState({ project: key }, "", location.pathname + "#proyecto"); renderProject(key); }
 
-$("#find").addEventListener("input", () => renderHome());
+$("#find").addEventListener("input", drawHome);
 // el instructivo en PDF: «Descargar» es un enlace normal; «Enviar» lo pasa a WhatsApp, Teams o correo (si el teléfono comparte archivos)
 const PDF_NAME = "Instructivo_Visor_HILAM.pdf";
 if (navigator.canShare && navigator.canShare({ files: [new File([""], PDF_NAME, { type: "application/pdf" })] })) $("#pdfShare").hidden = false;
@@ -504,7 +517,7 @@ Proyectos: ${ps.join(" | ")}` : ""), f.code ? `${f.code} · ${f.pname}` : "");
 
 // ---- abrir un visor
 let blobUrl = null, curFileId = null, curTrusted = false;
-function showError(t) { const e = $("#err"); e.textContent = t; e.hidden = !t; if (t) { $("#project").hidden = true; $("#home").hidden = false; } }
+function showError(t) { const e = $("#err"); e.textContent = t; e.hidden = !t; if (t) { $("#project").hidden = true; $("#home").hidden = false; e.scrollIntoView({ block: "center" }); } }
 async function receive(name, html) {
   if (isBackup(name, html)) { await importBackup(html); return; }
   let info = recognize(name, html);

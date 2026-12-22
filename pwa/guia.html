@@ -97,7 +97,7 @@
   <div class="cap" id="cap" aria-live="polite"></div>
   <div class="dots" id="dots"></div>
   <div class="nav"><button id="prev">Anterior</button><button id="play">Pausar</button><button class="next" id="next">Siguiente</button></div>
-  <a class="go app" href="./">Abrir Visor HILAM para instalarlo</a>
+  <a class="go app" id="toApp" href="./">Abrir Visor HILAM para instalarlo</a>
   <a class="go" href="Instructivo_Visor_HILAM.pdf">Ver el instructivo en PDF</a>
   <p class="credit" id="credit"></p>
 </main>
@@ -129,8 +129,8 @@ function phone(body, o = {}) {
     R(1, 1, 198, 348, "#2b3642", o.ios ? 30 : 23) + `<g clip-path="url(#${id})">${R(7, 7, 186, 336, o.bg || "#fff")}${body}${T(20, 21, 9, "9:41", { f: c, b: 1 })}${R(163, 13, 17, 8, c, 2.5)}${island}</g>${o.over || ""}</svg>`;
 }
 const appHead = R(7, 7, 186, 54, "#fff") + icon(16, 30, 24) + T(46, 41, 11, "Visor HILAM", { b: 1 }) + T(46, 52, 7.5, "Visores de la suite HILAM", { f: G }) + R(7, 61, 186, 1, "#d9dee4");
-const appBody = (y = 72) => R(16, y, 168, 28, O, 7) + T(100, y + 18, 11, "Abrir visor (.html)", { f: "#fff", b: 1, m: 1 }) +
-  R(16, y + 35, 168, 24, "#fff", 7, `stroke="#c3cad2"`) + T(100, y + 51, 9.5, "Escanear QR de una pieza", { m: 1 }) + T(16, y + 80, 8, "PROYECTOS", { f: G, b: 1 });
+const appBody = (y = 72) => R(16, y, 80, 34, O, 7) + T(56, y + 16, 10, "Abrir visor", { f: "#fff", b: 1, m: 1 }) + T(56, y + 27, 7.5, "archivo .html", { f: "#fff", m: 1 }) +
+  R(104, y, 80, 34, "#fff", 7, `stroke="#c3cad2"`) + T(144, y + 16, 10, "Escanear QR", { b: 1, m: 1 }) + T(144, y + 27, 7.5, "de una pieza", { m: 1 }) + T(16, y + 56, 12, "Proyectos", { b: 1 });
 const chat = (o = {}) => R(7, 7, 186, 336, "#efe9e1") + R(7, 7, 186, 50, o.sel ? "#0b5c50" : "#0f7a6b") +
   (o.sel ? T(18, 46, 13, "✕", { f: "#fff" }) + T(36, 46, 11, "1", { f: "#fff", b: 1 }) : `<circle cx="27" cy="42" r="9" fill="#fff" opacity=".85"/>` + T(42, 46, 11, "Equipo de obra", { f: "#fff", b: 1 })) +
   R(16, 70, 92, 30, "#fff", 8) + lines(24, 78, [70, 48], "#dfe3e8", 5, 10) +
@@ -138,10 +138,10 @@ const chat = (o = {}) => R(7, 7, 186, 336, "#efe9e1") + R(7, 7, 186, 50, o.sel ?
   R(16, 112, 146, 52, "#fff", 8) + R(21, 117, 136, 32, "#f3f5f7", 5) + doc(28, 120) + T(54, 133, 8.6, FILE, { b: 1 }) + T(54, 143, 7.5, "HTML · 4 MB", { f: G }) + T(132, 160, 7, "9:40", { f: G }) +
   R(14, 312, 146, 22, "#fff", 11) + T(26, 327, 8.5, "Mensaje", { f: G }) + `<circle cx="176" cy="323" r="11" fill="#0f7a6b"/>`;
 const web = (o = {}) => o.ios
-  ? icon(84, 70, 32) + T(100, 120, 13, "Visor HILAM", { b: 1, m: 1 }) + R(24, 134, 152, 26, O, 7) + T(100, 151, 10, "Abrir visor (.html)", { f: "#fff", b: 1, m: 1 }) + lines(24, 176, [150, 130, 142, 90]) +
+  ? icon(84, 70, 32) + T(100, 120, 13, "Visor HILAM", { b: 1, m: 1 }) + R(24, 134, 152, 26, O, 7) + T(100, 151, 10, "Abrir visor", { f: "#fff", b: 1, m: 1 }) + lines(24, 176, [150, 130, 142, 90]) +
     R(7, 264, 186, 79, "#f4f5f7") + R(7, 264, 186, 1, "#d9dee4") + R(48, 274, 104, 22, "#fff", 11, `stroke="#d9dee4"`) + T(100, 288, 8, "suitehilam.github.io", { m: 1 }) + T(24, 290, 16, "‹", { f: "#0a7aff" }) + shareI(172, 286)
   : R(7, 7, 186, 52, "#f4f5f7") + R(16, 32, 140, 20, "#e3e7ec", 10) + T(26, 45, 8.5, "suitehilam.github.io") + dots3(176, 42) +
-    icon(84, 74, 32) + T(100, 124, 13, "Visor HILAM", { b: 1, m: 1 }) + R(24, 138, 152, 26, O, 7) + T(100, 155, 10, "Abrir visor (.html)", { f: "#fff", b: 1, m: 1 }) + lines(24, 180, [150, 130, 142, 90, 148, 120]);
+    icon(84, 74, 32) + T(100, 124, 13, "Visor HILAM", { b: 1, m: 1 }) + R(24, 138, 152, 26, O, 7) + T(100, 155, 10, "Abrir visor", { f: "#fff", b: 1, m: 1 }) + lines(24, 180, [150, 130, 142, 90, 148, 120]);
 const dim = R(7, 7, 186, 336, "#000", 0, `fill-opacity=".42" class="in"`);
 const home = (ios, app) => {
   const c = ["#8fa8bd", "#a3b8a6", "#c2ab96", "#9d9fc4", "#b79aa8", "#93b3b5", "#b5b08f"];
@@ -189,7 +189,7 @@ const S = {
     abrir: [
       ["Toca el archivo y luego «Compartir»", "El mismo cuadrado con la flecha.", () => phone(R(7, 7, 186, 50, "#f4f5f7") + T(100, 46, 8.6, FILE, { m: 1, b: 1 }) + `<g transform="translate(52 84) scale(4.6)">${doc(0, 0, "#f6b17d")}</g>` + T(100, 226, 9, "Archivo recibido", { m: 1, f: G }) + R(7, 264, 186, 79, "#f4f5f7") + shareI(28, 286) + box(16, 273, 24, 25) + tap(28, 304), { ios: 1 })],
       ["Elige «Guardar en Archivos»", "Escoge una carpeta que recuerdes y toca «Guardar».", () => phone(R(7, 7, 186, 50, "#f4f5f7") + T(100, 46, 8.6, FILE, { m: 1, b: 1 }) + dim + `<g class="up">${R(7, 150, 186, 193, "#f2f3f5", 16)}${doc(18, 160)}${T(46, 176, 9, FILE, { b: 1 })}${R(16, 198, 168, 134, "#fff", 9)}${lines(28, 212, [84], "#dfe3e8", 6)}${R(18, 228, 164, 30, "#fff3ea", 5)}${T(28, 247, 10, "Guardar en Archivos", { b: 1 })}${folder(154, 233)}${lines(28, 276, [92, 58], "#dfe3e8", 6, 24)}${box(18, 228, 164, 30)}</g>` + tap(140, 254), { ios: 1 })],
-      ["Abre Visor HILAM y toca «Abrir visor»", "Es el botón naranja. Luego elige «Seleccionar archivo».", () => phone(R(7, 7, 186, 336, "#eef0f3") + appHead + appBody() + R(16, 162, 168, 34, "#fff", 7, `stroke="#d9dee4"`) + lines(26, 172, [96, 60], "#dfe3e8", 5, 10) + box(16, 72, 168, 28, 7) + tap(167, 94), { ios: 1 })],
+      ["Abre Visor HILAM y toca «Abrir visor»", "Es el botón naranja. Luego elige «Seleccionar archivo».", () => phone(R(7, 7, 186, 336, "#eef0f3") + appHead + appBody() + R(16, 136, 168, 34, "#fff", 7, `stroke="#d9dee4"`) + R(16, 136, 3, 34, O, 1) + lines(26, 146, [96, 60], "#dfe3e8", 5, 10) + box(16, 72, 80, 34, 7) + tap(90, 105), { ios: 1 })],
       ["Elige el archivo guardado", "Queda guardado en la app: la próxima vez se abre desde «Proyectos».", () => phone(T(16, 46, 12, "Archivos", { b: 1 }) + R(16, 56, 168, 18, "#eef0f3", 8) + T(26, 68, 8, "Buscar", { f: G }) + `<g class="in">${R(14, 84, 172, 40, "#fff3ea", 7)}${doc(24, 91)}${T(52, 103, 9.4, FILE, { b: 1 })}${T(52, 115, 8, "Hoy · 4 MB", { f: G })}${box(14, 84, 172, 40, 7)}</g>` + [140, 184].map((y) => doc(24, y, "#c9d0d8") + lines(52, y + 6, [92, 50], "#dfe3e8", 5, 10)).join("") + tap(168, 114), { ios: 1 })],
     ],
   },
@@ -213,18 +213,18 @@ function sheets() {
     <h2>Abrir un archivo que te enviaron <small>cada vez que llegue uno nuevo</small></h2>${row(S[k].abrir, 4)}
     <div class="note">${note}</div>${foot(n)}</section>`;
   return tel("android", 1, "Para ver en el teléfono las láminas y los demás visores de la suite HILAM. Si tienes iPhone, usa la hoja 2.",
-      "<b>¿Llegó por Teams o correo?</b> Es igual: busca «Compartir» en el archivo y elige Visor HILAM. Si no aparece, descárgalo, abre Visor HILAM y toca «Abrir visor (.html)».") +
+      "<b>¿Llegó por Teams o correo?</b> Es igual: busca «Compartir» en el archivo y elige Visor HILAM. Si no aparece, descárgalo, abre Visor HILAM y toca «Abrir visor».") +
     tel("iphone", 2, "Para ver en el teléfono las láminas y los demás visores de la suite HILAM. Si tienes Android, usa la hoja 1.",
       "<b>En iPhone el archivo se guarda primero.</b> Visor HILAM no aparece en la lista de «Compartir», por eso se abre desde el botón naranja de la app. Para buscar una pieza, escribe su n.º: el lector de QR de la app puede no estar disponible.") +
     `<section class="sheet">${head("Enviar un visor a otras personas", "Para quien exporta desde el computador. Quien lo recibe sigue la hoja 1 (Android) o la hoja 2 (iPhone).", QR_GUIA, "Mira los pasos animados", "suitehilam.github.io/guia.html")}
     <h2>Enviar el archivo</h2>${row(ENVIAR, 3)}
     <div class="note"><b>Antes de enviar:</b> el visor lleva información del proyecto. Mándalo solo a quien corresponda, usa el perfil «Cliente» para personas externas y respeta las políticas de Seguridad Informática de Arauco. Quien ya tiene el archivo en su teléfono lo conserva.</div>
     <h2>Si algo no resulta</h2><table>
-      <tr><td>Android: no aparece Visor HILAM al compartir</td><td>Revisa que esté instalada con Chrome y ábrela una vez. Si sigue igual, descarga el archivo y usa «Abrir visor (.html)» dentro de la app.</td></tr>
+      <tr><td>Android: no aparece Visor HILAM al compartir</td><td>Revisa que esté instalada con Chrome y ábrela una vez. Si sigue igual, descarga el archivo y usa «Abrir visor» dentro de la app.</td></tr>
       <tr><td>Se ve en blanco o solo texto</td><td>Se abrió con otro programa, como «Visualizador de HTML». Vuelve atrás y ábrelo con Visor HILAM.</td></tr>
       <tr><td>La app dice «No llegó ningún archivo»</td><td>Te enviaron un enlace. Pide el archivo .html como adjunto.</td></tr>
       <tr><td>La app dice «Esta instalación quedó obsoleta»</td><td>Es la versión de la dirección antigua. Sigue los tres pasos que muestra la app antes de desinstalarla, para no perder tus visores.</td></tr>
-      <tr><td>Vas a cambiar de teléfono o a borrar la app</td><td>Toca «Respaldar mis visores» y guarda el archivo. En el otro teléfono, usa «Importar respaldo».</td></tr>
+      <tr><td>Vas a cambiar de teléfono o a borrar la app</td><td>Al final del inicio, abre «Respaldo y cambio de teléfono», toca «Respaldar mis visores» y guarda el archivo. En el otro teléfono, usa «Importar respaldo».</td></tr>
     </table>${foot(3)}</section>`;
 }
 
@@ -255,6 +255,9 @@ else {
   $("#prev").onclick = () => { playing = false; if (i) i--; draw(); };
   $("#next").onclick = () => { playing = false; i = i < list().length - 1 ? i + 1 : 0; draw(); };
   $("#play").onclick = () => { playing = !playing; if (playing && i === list().length - 1) i = 0; draw(); };
+  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) {   // abierta desde la app ya instalada
+    part = "abrir"; $("#toApp").textContent = "Volver a Visor HILAM";
+  }
   $("#credit").textContent = CREDIT;
   $("#web").hidden = false; draw();
 }
