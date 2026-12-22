@@ -1,4 +1,4 @@
-// Service worker de la app Visor HILAM: funciona sin conexión (guarda la app) y recibe los visores compartidos.
+// Service worker de la app Visor HILAM: funciona sin conexión (guarda la app, la guía y el instructivo PDF) y recibe los visores compartidos.
 const CACHE = "hilam-v1.7.2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "privacidad.html", "guia.html", "Instructivo_Visor_HILAM.pdf", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png"];
 
